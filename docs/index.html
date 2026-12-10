@@ -361,7 +361,7 @@
       }
       html.static .fb-svg * { animation-play-state: paused; animation-delay: -5s !important; }
       .lane-video figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--ink-faint); max-width: 52ch; }
-      .lane-video video { border-radius: 10px; display: block; width: 100%; height: 100%; object-fit: cover; }
+      .lane-video video, .lv-clip > img { border-radius: 10px; display: block; width: 100%; height: 100%; object-fit: cover; }
       .steps { list-style: none; margin: 0; padding: 0; }
       .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 18px 0; border-top: 1px solid var(--line); }
       .steps li:last-child { border-bottom: 1px solid var(--line); }
@@ -754,8 +754,8 @@
               <div><h3>Research Assistant</h3><p class="org">Kantor Lab · Carnegie Mellon University</p></div>
               <div>
                 <ul>
-                  <li>Debugged a ROS-based stereo-vision robot at the component level, writing Python test scripts to validate Dynamixel motors, Phidget steppers, and Arduino-controlled relays.</li>
-                  <li>Mapped the full system architecture, tracing how perception outputs (YOLOv8 segmentation, RAFT stereo depth, 3D point clouds, TF2 transforms) flowed through ROS into drivers, microcontrollers, and actuators.</li>
+                  <li>Inherited and debugged a vineyard leaf-blower robot that clears grape leaves so a stereo camera can find the fruit.</li>
+                  <li>Mapped its full pipeline, from YOLOv8 segmentation and RAFT stereo depth through ROS and TF2 to the motors and relay, then tested the hardware part by part.</li>
                 </ul>
                 <button class="open-case mono" type="button" data-open="stereo">See the project →</button>
               </div>
@@ -774,10 +774,8 @@
               <div><h3>Research Assistant</h3><p class="org">SHRED Lab (Social Haptics for Robotics and EDucation) · Carnegie Mellon University</p></div>
               <div>
                 <ul>
-                  <li>Redesigned mechanical components for a haptic educational wearable, improving comfort, durability, and manufacturability through iterative CAD modeling.</li>
-                  <li>Prototyped finger-tracking mechanisms using Prusa 3D printing, slicing optimization, laser cutting, and rapid fabrication.</li>
+                  <li>Printed, revised and assembled parts for a PhD student’s low-cost haptic device that lets students feel math functions, using Fusion 360 and Prusa 3D printers.</li>
                 </ul>
-                <button class="open-case mono" type="button" data-open="haptics">See the project →</button>
               </div>
             </article>
             <article class="xp reveal">
@@ -1094,47 +1092,56 @@
         },
         {
           id: "stereo",
-          title: "Stereo Vision, Layer by Layer",
-          subtitle: "Debugging a perception-driven research robot from pixels to actuators",
+          title: "Clearing Leaves to Find Grapes",
+          subtitle: "Debugging an inherited vineyard robot, from camera to leaf blower",
           kicker: "Research · Kantor Lab, CMU · Summer 2025",
           atmo: "linear-gradient(140deg, #2c1d6b 0%, #7357ff 55%, #c4b5ff 100%)",
           accent: "#6a4dff", tint: "#f0edff", accentSoft: "#cfc4ff",
           heroInk: "#ffffff",
-          card: { type: "svg", svg: "stereo" },
+          card: { type: "img", src: "images/kantor-side.jpg", alt: "The leaf-blower robot's steerable nozzle on its test frame", cls: "fill", pos: "55% 50%" },
           chip: "Research · Perception",
-          summary: "A stereo-vision robot wasn’t behaving as expected. I traced how perception outputs flowed through the ROS stack down to motors and relays, and wrote tests to isolate failures one component at a time.",
-          tags: ["ROS 1", "YOLOv8", "RAFT stereo", "Point clouds", "TF2", "Docker", "Arduino"],
-          meta: [["My role", "Research assistant: system mapping and component-level debugging"], ["Lab", "Kantor Lab, Carnegie Mellon"], ["Timeline", "May – Aug 2025"], ["Stack", "ROS 1, Python, Docker, Arduino, Linux, Git"]],
+          summary: "I inherited a vineyard robot that blows grape leaves aside so a stereo camera can find the fruit. I mapped its pipeline from camera to blower, then tested the hardware one part at a time.",
+          tags: ["ROS 1", "YOLOv8", "RAFT stereo", "TF2", "Dynamixel", "Arduino", "Docker"],
+          meta: [["My role", "Research assistant", "The robot was mine to debug for the summer. Others had built it and worked on it before me."], ["Lab", "Kantor Lab, Carnegie Mellon", "Agricultural robotics"], ["Timeline", "May – Aug 2025"], ["Stack", "ROS 1 · Python · Docker", "Arduino, Dynamixel, stepper drivers, Linux, Git"]],
           media: [],
-          problem: [
-            "Research robots are often built by many people over many years. When something goes wrong, the bug could be in the vision model, the depth estimate, a coordinate transform, the ROS plumbing, a microcontroller, or a loose wire.",
-            "My job was to understand the whole system well enough to find where things broke, and to make that faster for the next person."
-          ],
+          hideMedia: true,
+          result: { kicker: "The robot", line: "A leaf blower that <em>clears grape leaves</em> so a camera can find the fruit.", img: "images/kantor-side.jpg", alt: "The leaf-blower robot: an EGO blower with a steerable nozzle and its electronics on an aluminum frame", pos: "55% 52%", sub: "A research robot I inherited for the summer. It wasn’t working, and my job was to figure out why." },
+          glossary: {
+            seg: ["Segmentation", "Labels every pixel in the image, here as grape, leaf or background, instead of just drawing a box."],
+            raft: ["RAFT stereo", "A neural network that compares the two camera views to estimate how far away every pixel is."],
+            tf: ["TF2", "ROS’s system for tracking coordinate frames, so a point the camera sees can be expressed where the nozzle can aim at it."]
+          },
           lanes: [
-            { name: "Perception → action", nodes: [
-              ["Stereo cameras", "Two views of the same scene, a known distance apart"],
-              ["YOLOv8 segmentation", "Labels which pixels belong to the objects of interest"],
-              ["RAFT stereo depth", "Estimates disparity between the views, which gives depth"],
-              ["3D point cloud", "Turns segmented pixels and depth into 3D points"],
-              ["TF2 transforms", "Expresses those points in the robot’s own coordinate frames"],
-              ["Drivers & actuators", "Dynamixel motors, Phidget steppers, Arduino-controlled relays"]
+            { name: "The hardware: aiming the air", videos: [
+              { tab: "Nozzle", img: "images/kantor-nozzle.jpg", aspect: "3 / 4", label: "The nozzle's three vanes, ring gear and motors", note: "The steerable nozzle, seen from the front.", spots: [
+                { x: 19, y: 11, w: 52, h: 44, place: "below", title: "Vanes", text: "Three vanes steer the airflow toward the leaves covering the grapes." },
+                { x: 27, y: 66, w: 50, h: 22, place: "above", title: "Dynamixel motor", text: "Tilts the vanes to aim the air side to side or up and down." },
+                { x: 78, y: 48, w: 22, h: 40, place: "above", title: "Ring gear and stepper", text: "A stepper motor turns the ring gear, twisting the vanes clockwise or counterclockwise." } ] },
+              { tab: "On / off", img: "images/kantor-controls.jpg", aspect: "3 / 4", label: "Arduino and relay that switch the leaf blower", note: "The controls box that switches the blower.", spots: [
+                { x: 40, y: 24, w: 26, h: 20, place: "below", title: "Relay", text: "Switches the leaf blower on and off." },
+                { x: 18, y: 47, w: 64, h: 38, place: "above", title: "Arduino Uno", text: "Takes the on/off command from the computer and drives the relay." } ] },
+              { tab: "Blower", img: "images/kantor-blower.jpg", aspect: "3 / 4", label: "The EGO leaf blower mounted on the robot frame", note: "A battery leaf blower supplies the air." }
+            ], nodes: [
+              ["Leaf blower", "A battery blower supplies the air. An Arduino and relay switch it on and off"],
+              ["Dynamixel motor", "Tilts the vanes to aim side to side or up and down"],
+              ["Stepper motor", "Turns a ring gear that twists the vanes clockwise or counterclockwise"]
+            ]},
+            { name: "The pipeline I mapped: camera to blower", nodes: [
+              ["Stereo camera", "Two views of the vine, a known distance apart"],
+              ["YOLOv8 [[seg|segmentation]]", "Finds the grapes and the leaves hiding them"],
+              ["[[raft|RAFT stereo]] depth", "Turns the two views into distance for every pixel"],
+              ["3D points + [[tf|TF2]]", "Places the leaves in the robot’s own coordinates"],
+              ["Aim and blow", "Motors point the vanes, then the relay fires the blower"]
             ]}
           ],
-          concepts: [
-            ["Semantic segmentation", "Unlike a bounding box, segmentation labels every pixel. YOLOv8’s segmentation head tells the robot exactly which pixels are the target, which matters when it has to reach for something precisely."],
-            ["Stereo depth", "Two cameras see the same point at slightly different positions. That shift is the disparity, and depth = <code>focal length × baseline ÷ disparity</code>. RAFT is a deep network that estimates disparity very accurately."],
-            ["TF2 & coordinate frames", "Every sensor and joint has its own frame. TF2 keeps track of how they relate, so a point seen by the camera can be expressed where the arm can use it. A wrong transform looks like a vision bug but isn’t one."],
-            ["Component-level testing", "When a full system fails, test each piece on its own. I wrote Python scripts that exercised each motor, stepper, and relay independently, so hardware problems could be ruled in or out quickly."]
-          ],
-          role: [
-            "Mapped the full system architecture by tracing how perception outputs flowed through the ROS stack into hardware drivers, microcontrollers, and actuators.",
-            "Wrote Python test scripts to validate Dynamixel motors, Phidget steppers, and Arduino-controlled relays across the perception, control, and hardware-communication layers.",
-            "Worked across Docker, Linux, ROS 1, and Git to reproduce and isolate issues."
-          ],
+          status: { h: "Where I left it", lead: "One part at a time, <em>what worked</em>.", rows: [
+            ["Leaf blower", "Working", "The blower itself ran fine.", "ok"],
+            ["Relay on / off", "Working", "The Arduino and relay switched the blower on command.", "ok"],
+            ["Dynamixel aiming", "Working", "Got the Dynamixel moving the vanes.", "ok"],
+            ["Stepper twist", "Suspected fault", "Not responding. Most likely the wiring, but my summer ended before I could confirm it.", "part"]
+          ], next: "Next step for whoever picks it up: trace the stepper’s wiring end to end." },
           learned: [
-            "Debug by layer. The question to ask first is which layer the problem is in, before trying to fix anything.",
-            "A system diagram is a debugging tool. Drawing how data flowed from pixels to relays made bugs easier to localize and helped me explain the system to others.",
-            "This is where I learned that I enjoy integration. I like understanding the whole system."
+            "Map it before you fix it. I inherited a robot I didn’t build, so I first traced how data moved from the camera to the blower. Testing one part at a time then showed what worked and where to look next."
           ]
         },
         {
@@ -1197,49 +1204,6 @@
             "Being honest about limits matters: 8 participants is a small convenience sample, and the Writing Coach needs more flexibility. Next steps would be user accounts, mobile support, a larger archive, and comparing the rule-based coach against an LLM."
           ],
           links: [{ href: "https://bdacost2-rgb.github.io/another-angle/", label: "Try it live ↗" }, { href: "https://github.com/bdacost2-rgb/another-angle/", label: "Source code ↗" }]
-        },
-        {
-          id: "haptics",
-          title: "A Wearable That Speaks Through Touch",
-          subtitle: "Redesigning a haptic educational wearable for real hands",
-          kicker: "Research · SHRED Lab, CMU · Summer 2024",
-          atmo: "linear-gradient(140deg, #ffcf6b 0%, #ffb43a 45%, #ff8a4c 100%)",
-          accent: "#d9791a", tint: "#fff5e3", accentSoft: "#ffd99a",
-          heroInk: "#2a1a05",
-          card: { type: "svg", svg: "glove" },
-          chip: "Research · Hardware",
-          summary: "I redesigned the physical parts of a haptic wearable used for education, making it more comfortable, durable, and easier to manufacture, and prototyped finger-tracking mechanisms through fast build-test cycles.",
-          tags: ["Fusion 360", "PrusaSlicer", "3D printing", "Laser cutting", "Rapid prototyping"],
-          meta: [["My role", "Research assistant: mechanical redesign & prototyping"], ["Lab", "SHRED Lab (Social Haptics for Robotics and EDucation)"], ["Timeline", "May – Aug 2024"], ["Tools", "Fusion 360, Prusa printers, PrusaSlicer, laser cutter, PLA"]],
-          media: [],
-          problem: [
-            "A haptic wearable only works if people actually want to wear it. If it’s uncomfortable, fragile, or hard to reproduce, the research and teaching built on it suffer.",
-            "My focus was the physical design: parts that fit real hands, survive repeated use, and print reliably, plus mechanisms that could track finger motion."
-          ],
-          lanes: [
-            { name: "The build–test loop (repeated many times)", loop: true, nodes: [
-              ["Wear it & observe", "Where does it pinch, slip, or break?"],
-              ["Model in Fusion 360", "Revise geometry for fit, strength, and printability"],
-              ["Slice in PrusaSlicer", "Tune supports, infill, and orientation"],
-              ["Print or laser-cut", "Fabricate in PLA or sheet material"],
-              ["Assemble & test", "Check comfort, durability, and finger tracking, then go again"]
-            ]}
-          ],
-          concepts: [
-            ["Haptics", "Communicating through touch, such as vibration or pressure, instead of sight or sound. For an educational wearable, the hardware has to deliver that sensation consistently and comfortably."],
-            ["Design for manufacturability", "A part is only good if it can be made reliably. I designed with printing in mind: avoiding unsupported overhangs, choosing orientations for strength along stress lines, and keeping wall thicknesses printable."],
-            ["Slicing parameters", "Infill density and pattern trade strength against weight and print time. Support placement affects surface quality and how easily the part cleans up. Small slicer changes made a big difference in how the parts performed."],
-            ["Finger-tracking mechanisms", "Mechanical linkages that follow finger motion. This early work is a direct ancestor of the string-potentiometer glove I later integrated in my capstone."]
-          ],
-          role: [
-            "Redesigned mechanical components for the haptic wearable through iterative CAD modeling in Fusion 360, improving comfort, durability, and manufacturability.",
-            "Prototyped finger-tracking mechanisms using Prusa 3D printing, slicing optimization, laser cutting, and rapid fabrication."
-          ],
-          learned: [
-            "Iteration beats perfection. Printing a rough version quickly and putting it on a hand taught me more than an extra day in CAD.",
-            "People are part of the system. Comfort and fit are engineering requirements, not nice-to-haves. That stuck with me and shapes how I think about human-robot interaction.",
-            "This was my first deep hardware experience as a CS student, and it’s what made me confident building physical systems."
-          ]
         }
       ];
 
@@ -1330,7 +1294,7 @@
           <p class="sm-hint reveal">Hover or tap any part to see what it does. The moving dashes show which way data flows.</p>`;
         const termify = (str) => esc(str).replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (m, k, txt) => gl[k] ? `<span class="term" tabindex="0">${txt}<span class="term-tip" role="tooltip"><b>${esc(gl[k][0])}</b>${esc(gl[k][1])}</span></span>` : txt);
         let step = 0;
-        const vidFig = (v, i, rev) => `<figure class="lane-video${rev ? " reveal" : ""}" data-i="${i}"${i && !rev ? " hidden" : ""}${v.aspect ? ` style="--ar:${v.aspect}"` : ""}><div class="lv-clip"><video muted loop playsinline autoplay preload="metadata" poster="${v.poster || ""}" aria-label="${esc(v.label || "")}"><source src="${v.src}" type="video/mp4"></video>${(v.spots || []).map((sp, k) => `<button class="spot" type="button" data-n="${k + 1}" data-place="${sp.place}" style="left:${sp.x}%;top:${sp.y}%;width:${sp.w}%;height:${sp.h}%${sp.dot ? `;--dx:${sp.dot.split(",")[0]};--dy:${sp.dot.split(",")[1]}` : ""}"><span class="spot-tag"><b>${esc(sp.title)}</b>${esc(sp.text)}</span></button>`).join("")}</div>${v.note ? `<figcaption>${esc(v.note)}</figcaption>` : ""}</figure>`;
+        const vidFig = (v, i, rev) => `<figure class="lane-video${rev ? " reveal" : ""}" data-i="${i}"${i && !rev ? " hidden" : ""}${v.aspect ? ` style="--ar:${v.aspect}"` : ""}><div class="lv-clip">${v.img ? `<img src="${v.img}" alt="${esc(v.label || "")}" loading="lazy"${v.pos ? ` style="object-position:${v.pos}"` : ""}>` : `<video muted loop playsinline autoplay preload="metadata" poster="${v.poster || ""}" aria-label="${esc(v.label || "")}"><source src="${v.src}" type="video/mp4"></video>`}${(v.spots || []).map((sp, k) => `<button class="spot" type="button" data-n="${k + 1}" data-place="${sp.place}" style="left:${sp.x}%;top:${sp.y}%;width:${sp.w}%;height:${sp.h}%${sp.dot ? `;--dx:${sp.dot.split(",")[0]};--dy:${sp.dot.split(",")[1]}` : ""}"><span class="spot-tag"><b>${esc(sp.title)}</b>${esc(sp.text)}</span></button>`).join("")}</div>${v.note ? `<figcaption>${esc(v.note)}</figcaption>` : ""}</figure>`;
         const lanes = p.lanes.map((lane, li) => { const vids = lane.videos || (lane.video ? [lane.video] : []); return `
           <div class="case-block screen lane-screen">
             ${li === 0 ? `<h3 class="reveal"><i>${p.problem ? "02" : "01"}</i>How it works${p.glossary ? `<span class="term-hint"> · underlined terms explain themselves</span>` : ""}</h3>` : ""}
@@ -1361,7 +1325,7 @@
             ${p.results ? `<div class="case-block screen reveal"><h3>Results</h3><div class="firsts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0">${p.results.map(([n, t]) => `<div class="first"><b style="color:var(--accent)">${esc(n)}</b><span>${esc(t)}</span></div>`).join("")}</div></div>` : ""}
             ${p.flow || p.role ? `<div class="case-block screen reveal"><h3><i>${nx()}</i>What I did</h3>${p.flow ? flowmap(p.flow) : `<ol class="did">${p.role.map((t, k) => `<li class="reveal" style="--d:${k * 120}ms">${Array.isArray(t) ? `<div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>` : esc(t)}</li>`).join("")}</ol>`}</div>` : ""}
             ${p.demo ? `<div class="case-block screen demo-screen"><h3 class="reveal"><i>${nx()}</i>The full system</h3><p class="sm-head reveal">${p.demo.title}</p><figure class="demo-fig reveal"><video muted loop playsinline autoplay preload="metadata" poster="${p.demo.poster}" aria-label="${esc(p.demo.caption)}"><source src="${p.demo.src}" type="video/mp4"></video><figcaption>${esc(p.demo.caption)}</figcaption></figure></div>` : ""}
-            ${p.status ? `<div class="case-block screen status-screen"><h3 class="reveal"><i>${nx()}</i>What we proved</h3><p class="sm-head reveal">${p.status.lead}</p><ul class="status">${p.status.rows.map(([part, verdict, detail, tone]) => `<li class="reveal"><b>${esc(part)}</b><span class="verdict ${tone}">${esc(verdict)}</span><p>${esc(detail)}</p></li>`).join("")}</ul><p class="lessons-close reveal">${esc(p.status.next)}</p></div>` : ""}
+            ${p.status ? `<div class="case-block screen status-screen"><h3 class="reveal"><i>${nx()}</i>${esc(p.status.h || "What we proved")}</h3><p class="sm-head reveal">${p.status.lead}</p><ul class="status">${p.status.rows.map(([part, verdict, detail, tone]) => `<li class="reveal"><b>${esc(part)}</b><span class="verdict ${tone}">${esc(verdict)}</span><p>${esc(detail)}</p></li>`).join("")}</ul><p class="lessons-close reveal">${esc(p.status.next)}</p></div>` : ""}
             <div class="case-block screen${p.lessons ? " lessons-screen" : " reveal"}"><h3${p.lessons ? ` class="reveal"` : ""}><i>${nx()}</i>What I learned</h3>${p.lessons ? `<p class="sm-head reveal">${p.lessonsLead}</p><ol class="lessons">${p.lessons.map(([t, prob, fix], k) => `<li class="reveal"><span class="n">${String(k + 1).padStart(2, "0")}</span><b>${esc(t)}</b><div><p><i>Problem</i>${esc(prob)}</p><p><i>Fix</i>${esc(fix)}</p></div></li>`).join("")}</ol><p class="lessons-close reveal">${esc(p.lessonsClose)}</p>` : leadAndRest(p.learned)}<div class="${p.lessons ? "reveal" : "case-rest"}">${(p.links || (p.link ? [p.link] : [])).length ? `<p style="display:flex;gap:10px;flex-wrap:wrap">${(p.links || [p.link]).map((l) => `<a class="pill solid" style="color:#0b0b0b;background:var(--link);border-color:var(--link)" href="${l.href}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}</p>` : ""}</div></div>
             <div class="case-next screen-ish">
               <span class="mono" style="color: var(--ink-soft)">Keep exploring</span>
