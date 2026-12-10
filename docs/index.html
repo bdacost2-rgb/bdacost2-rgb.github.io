@@ -205,7 +205,10 @@
       html.static .reel { height: auto; padding: 60px 0; }
       html.static .reel-sticky { position: relative; height: auto; }
       /* About as a sequence of moments, one idea per screen */
-      #about { border-top: 0; padding-block: 0 clamp(80px, 10vw, 140px); }
+      .about-lead { margin: 0 0 clamp(20px, 3vw, 36px); }
+      #story { border-top: 0; padding-block: 0 clamp(80px, 10vw, 140px); }
+      .journey-sec { border-top: 0; padding-block: 0; }
+      h2.moment-label { font-weight: 400; margin-top: 0; }
       .moment { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding: 8vh 0; }
       .moment.right { align-items: flex-end; text-align: left; }
       .moment.right > * { width: min(100%, 760px); }
@@ -688,8 +691,23 @@
         </figure>
       </section>
 
+      <!-- ================= ABOUT: WHERE I'VE BEEN ================= -->
+      <section class="section journey-sec" id="about" aria-labelledby="about-label">
+        <div class="shell">
+          <div class="moment">
+            <h2 class="moment-label reveal" id="about-label">Where I’ve been</h2>
+            <ol class="journey reveal" aria-label="Where I’ve been">
+              <li><span class="when">Roots</span><h3>Allentown, Pennsylvania</h3><p>Hometown. Where I grew up.</p></li>
+              <li><span class="when">2017 — 2021</span><h3>Blair Academy</h3><p>High school · Blairstown, New Jersey</p></li>
+              <li><span class="when">2021 — 2026</span><h3>Carnegie Mellon University</h3><p>B.S. Robotics · Pittsburgh, Pennsylvania</p></li>
+              <li><span class="when">2026 — 2028</span><h3>Arizona State University</h3><p>M.S. Robotics &amp; Autonomous Systems (Systems Engineering) · Tempe, Arizona</p></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= REEL ================= -->
-      <section class="reel" aria-label="Give Me a Hand, capstone demo">
+      <section class="reel" id="reel" data-nav="about" aria-label="Give Me a Hand, capstone demo">
         <div class="reel-sticky">
           <figure class="reel-frame">
             <div class="clip"><video id="reel-video" muted loop playsinline preload="metadata" poster="images/arm-mirror-poster.jpg" aria-label="Beverley moves her arm and her capstone robot arm mirrors the motion in real time, then she gives the camera a thumbs-up"><source src="videos/arm-mirror.mp4" type="video/mp4"></video>
@@ -704,37 +722,32 @@
       </section>
 
       <!-- ================= ABOUT ================= -->
-      <section class="section" id="about" aria-labelledby="about-title">
+      <section class="section" id="story" data-nav="about" aria-labelledby="about-title">
         <div class="shell">
           <div class="moment">
             <div class="moment-label reveal">About</div>
+            <p class="about-para about-lead reveal"><span class="soft">I started at Carnegie Mellon as a Computer Science major,</span> <em>working only on screens.</em></p>
             <h2 class="about-title reveal" id="about-title">Robotics gave me my <em>hands and arms</em> back.</h2>
           </div>
 
           <div class="moment right">
+            <p class="about-para reveal"><span class="soft">I wanted to work with technology, engineering and computers, not just one of them.</span> Robotics is <em>where all three meet.</em></p>
+          </div>
+
+          <div class="moment">
             <p class="about-statement reveal">I love the moment code stops being abstract and you can <em>watch it move</em>.</p>
           </div>
 
-          <div class="moment">
+          <div class="moment right">
             <p class="about-para reveal">I got hooked in a high school robotics class, building <em>sumo-wrestling robots</em> out of LEGO Mindstorms. <span class="soft">There were four of us, each trying to push the others out of the ring, and every design came down to one tradeoff: speed or torque. I spent countless hours outside of class tuning mine.</span></p>
           </div>
 
+          <div class="moment">
+            <p class="about-para reveal">In 2023 I transferred into Carnegie Mellon’s <em>brand-new B.S. in Robotics.</em> <span class="soft">In May 2026 I became</span> <em>its first graduate.</em></p>
+          </div>
+
           <div class="moment right">
-            <p class="about-para reveal">I started at Carnegie Mellon in 2021, in Computer Science. <span class="soft">In 2023 I transferred into the brand-new B.S. in Robotics program, and in May 2026 I became</span> <em>its first graduate.</em></p>
-          </div>
-
-          <div class="moment">
             <p class="about-para reveal">I don’t think creativity and engineering are <em>different skills.</em> <span class="soft">Years of advanced photography classes at CMU taught me to notice the details that matter. I bring that eye to integration: getting the sensors, software, motors and the person using them to work as one system. My latest project, <a href="#another-angle" data-open="another-angle">Another Angle</a>, sits right where the two meet.</span></p>
-          </div>
-
-          <div class="moment">
-            <div class="moment-label reveal">Where I’ve been</div>
-            <ol class="journey reveal" aria-label="Where I’ve been">
-              <li><span class="when">Roots</span><h3>Allentown, Pennsylvania</h3><p>Hometown. Where I grew up.</p></li>
-              <li><span class="when">2017 — 2021</span><h3>Blair Academy</h3><p>High school · Blairstown, New Jersey</p></li>
-              <li><span class="when">2021 — 2026</span><h3>Carnegie Mellon University</h3><p>B.S. Robotics · Pittsburgh, Pennsylvania</p></li>
-              <li><span class="when">2026 — 2028</span><h3>Arizona State University</h3><p>M.S. Robotics &amp; Autonomous Systems (Systems Engineering) · Tempe, Arizona</p></li>
-            </ol>
           </div>
 
           <div class="moment belief">
@@ -1515,9 +1528,9 @@
           .observe(video);
       }
 
-      /* ---------- Dark stretch: from the capstone video to the end of the page ---------- */
+      /* ---------- Dark stretch: from About to the end of the page ---------- */
       (() => {
-        const start = document.querySelector(".reel");
+        const start = document.getElementById("about");
         const update = () => {
           const mid = innerHeight * 0.5;
           const on = start.getBoundingClientRect().top < mid;
@@ -1545,7 +1558,7 @@
       new IntersectionObserver(([e]) => mini.classList.toggle("is-on", !e.isIntersecting), { threshold: 0.08 }).observe(hero);
       const links = [...mini.querySelectorAll("a[href^='#']")];
       const sectionObs = new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
+        if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + (e.target.dataset.nav || e.target.id)));
       }), { rootMargin: "-45% 0px -50% 0px" });
       document.querySelectorAll("section[id]").forEach((s) => sectionObs.observe(s));
 
