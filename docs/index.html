@@ -119,6 +119,7 @@
       .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); animation: pulse 2.4s infinite; }
       @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
       .hero h1 { margin: 22px 0 0; font-size: clamp(50px, 6.4vw, 108px); font-weight: 400; line-height: 0.98; letter-spacing: -0.012em; }
+      @media (max-width: 600px) { .hero h1 { font-size: min(50px, 11.8vw); } }
       html.js .hero-copy > *, html.js .hero-photo figcaption { opacity: 0; transform: translateY(26px); transition: opacity 900ms var(--ease), transform 1000ms var(--ease); }
       html.js .hero.in .hero-copy > *, html.js .hero.in .hero-photo figcaption { opacity: 1; transform: none; }
       .hero.in .hero-copy > :nth-child(2) { transition-delay: 90ms; }
@@ -677,7 +678,7 @@
       <section class="hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
           <div class="hero-kicker"><span class="pulse" aria-hidden="true"></span> Carnegie Mellon University, B.S. ’26 · Arizona State University, M.S. ’28</div>
-          <h1 id="hero-title">Intelligent machines, designed with intention.</h1>
+          <h1 id="hero-title">Making robots feel less like machines and more like an <em>extension of us.</em></h1>
           <div class="hero-links">
             <a class="pill" href="https://www.linkedin.com/in/beverley-da-costa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a class="pill" href="https://github.com/bdacost2-rgb" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
