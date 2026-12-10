@@ -535,6 +535,13 @@
       .skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
       .skill-chips span { padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); transition: background 200ms, color 200ms, border-color 200ms; }
       .skill-chips span:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+      .sk-hint { margin: -6px 0 22px; font-size: 15px; color: var(--ink-faint); }
+      .skill-chips .sk { position: relative; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); background: none; font: inherit; font-size: 13px; color: var(--ink-soft); cursor: pointer; transition: background 200ms, color 200ms, border-color 200ms; }
+      .skill-chips .sk:hover, .skill-chips .sk:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--bg); outline: none; }
+      .skill-chips .sk::after { content: "Used in " attr(data-used) " ↗"; position: absolute; left: 0; bottom: calc(100% + 8px); transform: translateY(4px); width: max-content; max-width: 240px; padding: 7px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 12px; line-height: 1.35; white-space: normal; text-align: left; opacity: 0; pointer-events: none; transition: opacity 160ms, transform 160ms; z-index: 5; }
+      @media (hover: hover) { .skill-chips .sk:hover::after, .skill-chips .sk:focus-visible::after { opacity: 1; transform: none; } }
+      .sk-also { margin: 26px 0 0; font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
+      .sk-also .mono { display: block; margin-bottom: 4px; font-size: 13px; color: var(--ink-faint); }
 
       /* ---------- Recognition ---------- */
       .award { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
@@ -804,12 +811,14 @@
           <div class="section-head reveal">
             <h2 class="section-num" id="skills-title">Toolkit</h2>
           </div>
+          <p class="sk-hint reveal">Every skill opens the project where I used it.</p>
           <div class="skill-groups">
-            <div class="skill-group reveal"><h3><span>001</span></h3><h4>Robotics &amp; control</h4><div class="skill-chips"><span>ROS 2</span><span>ROS 1</span><span>SLAM</span><span>RViz</span><span>FK / IK</span><span>Jacobians</span><span>Motion planning</span><span>Trajectory generation</span><span>Teleoperation</span><span>Manipulator control</span><span>Sensor fusion</span></div></div>
-            <div class="skill-group reveal"><h3><span>002</span></h3><h4>Perception &amp; AI</h4><div class="skill-chips"><span>Computer vision</span><span>OpenCV</span><span>MediaPipe</span><span>PyTorch</span><span>YOLOv8</span><span>RAFT stereo depth</span><span>RGB-D sensing</span><span>Point clouds</span><span>Hand tracking</span><span>Pose estimation</span><span>TF2</span></div></div>
-            <div class="skill-group reveal"><h3><span>003</span></h3><h4>Hardware &amp; embedded</h4><div class="skill-chips"><span>NVIDIA Jetson</span><span>Teensy</span><span>Arduino</span><span>Moteus (CAN bus)</span><span>Dynamixel</span><span>LiDAR / IMU</span><span>3D printing (Prusa)</span><span>Laser cutting</span><span>Fusion 360</span></div></div>
-            <div class="skill-group reveal"><h3><span>004</span></h3><h4>Languages &amp; tools</h4><div class="skill-chips"><span>Python</span><span>C</span><span>C++</span><span>MATLAB</span><span>Java</span><span>Standard ML</span><span>Bash</span><span>NumPy / SciPy</span><span>Linux</span><span>Git</span><span>Docker</span><span>NVIDIA Isaac Sim</span><span>Jupyter</span></div></div>
+            <div class="skill-group reveal"><h3><span>001</span></h3><h4>Robotics &amp; autonomy</h4><div class="skill-chips"><button type="button" class="sk" data-open="capstone" data-used="Give Me a Hand · Mapping &amp; Localization">ROS 2</button><button type="button" class="sk" data-open="stereo" data-used="Clearing Leaves to Find Grapes">ROS 1</button><button type="button" class="sk" data-open="capstone" data-used="Give Me a Hand">Teleoperation</button><button type="button" class="sk" data-open="capstone" data-used="Give Me a Hand">Manipulator control</button><button type="button" class="sk" data-open="navigation" data-used="Mapping &amp; Localization">SLAM &amp; localization</button><button type="button" class="sk" data-open="navigation" data-used="Mapping &amp; Localization">Sensor fusion</button><button type="button" class="sk" data-open="navigation" data-used="Mapping &amp; Localization">RViz</button></div></div>
+            <div class="skill-group reveal"><h3><span>002</span></h3><h4>Perception &amp; AI</h4><div class="skill-chips"><button type="button" class="sk" data-open="capstone" data-used="Give Me a Hand">MediaPipe hand tracking</button><button type="button" class="sk" data-open="capstone" data-used="Give Me a Hand">OpenCV</button><button type="button" class="sk" data-open="capstone" data-used="Give Me a Hand">RGB-D sensing</button><button type="button" class="sk" data-open="navigation" data-used="Mapping &amp; Localization">ICP &amp; point clouds</button><button type="button" class="sk" data-open="stereo" data-used="Clearing Leaves to Find Grapes">YOLOv8</button><button type="button" class="sk" data-open="stereo" data-used="Clearing Leaves to Find Grapes">RAFT stereo depth</button><button type="button" class="sk" data-open="stereo" data-used="Clearing Leaves to Find Grapes">TF2</button><button type="button" class="sk" data-open="another-angle" data-used="Another Angle">CLIP embeddings</button><button type="button" class="sk" data-open="another-angle" data-used="Another Angle">Bayesian learning</button><button type="button" class="sk" data-open="another-angle" data-used="Another Angle">Thompson sampling</button></div></div>
+            <div class="skill-group reveal"><h3><span>003</span></h3><h4>Hardware</h4><div class="skill-chips"><button type="button" class="sk" data-open="capstone" data-used="Give Me a Hand">NVIDIA Jetson</button><button type="button" class="sk" data-open="capstone" data-used="Give Me a Hand">Teensy</button><button type="button" class="sk" data-open="capstone" data-used="Give Me a Hand">Moteus over CAN</button><button type="button" class="sk" data-open="navigation" data-used="Mapping &amp; Localization">LiDAR &amp; IMU</button><button type="button" class="sk" data-open="stereo" data-used="Clearing Leaves to Find Grapes">Dynamixel</button><button type="button" class="sk" data-open="stereo" data-used="Clearing Leaves to Find Grapes">Arduino &amp; relays</button></div></div>
+            <div class="skill-group reveal"><h3><span>004</span></h3><h4>Software</h4><div class="skill-chips"><button type="button" class="sk" data-open="capstone" data-used="Give Me a Hand · Mapping &amp; Localization · Clearing Leaves to Find Grapes">Python</button><button type="button" class="sk" data-open="another-angle" data-used="Another Angle">JavaScript</button><button type="button" class="sk" data-open="capstone" data-used="Give Me a Hand">pytest</button><button type="button" class="sk" data-open="navigation" data-used="Mapping &amp; Localization">NumPy / SciPy</button><button type="button" class="sk" data-open="stereo" data-used="Clearing Leaves to Find Grapes">Docker</button></div></div>
           </div>
+          <p class="sk-also reveal"><span class="mono">Also, from coursework and labs</span>C · C++ · MATLAB · PyTorch · Java · Fusion 360 · 3D printing · NVIDIA Isaac Sim · Linux · Git</p>
         </div>
       </section>
 
@@ -831,7 +840,7 @@
               <div class="firsts">
                 <div class="first"><b>1st</b><span>graduate of CMU’s B.S. in Robotics</span></div>
                 <div class="first"><b>2023</b><span>year the degree launched, the first of its kind in the country</span></div>
-                <div class="first"><b>1 of 10</b><span>students who transferred in when the program opened</span></div>
+                <div class="first"><b>Only 1</b><span>student to transfer in when the program opened</span></div>
               </div>
             </div>
           </div>
@@ -885,7 +894,7 @@
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="shell">
           <div class="section-num">Contact</div>
-          <h2 id="contact-title">Let’s make<br>something <em>move</em>.</h2>
+          <h2 id="contact-title">Let’s <em>connect</em>.</h2>
           <p>I’m looking for robotics roles where I can work across perception, autonomy, and integration, with teams building robots that help people.</p>
           <a class="email-big" href="mailto:beverley.c.m.dacosta@gmail.com">beverley.c.m.dacosta@gmail.com</a>
           <div class="hero-links">
