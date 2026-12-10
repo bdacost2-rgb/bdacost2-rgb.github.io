@@ -799,7 +799,7 @@
             </div>
           </div>
           <div class="skill-groups">
-            <div class="skill-group reveal"><h3><span>001</span></h3><h4>Robotics &amp; control</h4><div class="skill-chips"><span>ROS 2</span><span>ROS 1</span><span>Nav2</span><span>SLAM</span><span>RViz</span><span>FK / IK</span><span>Jacobians</span><span>Motion planning</span><span>Trajectory generation</span><span>Teleoperation</span><span>Manipulator control</span><span>Sensor fusion</span></div></div>
+            <div class="skill-group reveal"><h3><span>001</span></h3><h4>Robotics &amp; control</h4><div class="skill-chips"><span>ROS 2</span><span>ROS 1</span><span>SLAM</span><span>RViz</span><span>FK / IK</span><span>Jacobians</span><span>Motion planning</span><span>Trajectory generation</span><span>Teleoperation</span><span>Manipulator control</span><span>Sensor fusion</span></div></div>
             <div class="skill-group reveal"><h3><span>002</span></h3><h4>Perception &amp; AI</h4><div class="skill-chips"><span>Computer vision</span><span>OpenCV</span><span>MediaPipe</span><span>PyTorch</span><span>YOLOv8</span><span>RAFT stereo depth</span><span>RGB-D sensing</span><span>Point clouds</span><span>Hand tracking</span><span>Pose estimation</span><span>TF2</span></div></div>
             <div class="skill-group reveal"><h3><span>003</span></h3><h4>Hardware &amp; embedded</h4><div class="skill-chips"><span>NVIDIA Jetson</span><span>Teensy</span><span>Arduino</span><span>Moteus (CAN bus)</span><span>Dynamixel</span><span>LiDAR / IMU</span><span>3D printing (Prusa)</span><span>Laser cutting</span><span>Fusion 360</span></div></div>
             <div class="skill-group reveal"><h3><span>004</span></h3><h4>Languages &amp; tools</h4><div class="skill-chips"><span>Python</span><span>C</span><span>C++</span><span>MATLAB</span><span>Java</span><span>Standard ML</span><span>Bash</span><span>NumPy / SciPy</span><span>Linux</span><span>Git</span><span>Docker</span><span>NVIDIA Isaac Sim</span><span>Jupyter</span></div></div>
@@ -1049,47 +1049,47 @@
         },
         {
           id: "navigation",
-          title: "Autonomous Navigation",
-          subtitle: "A TurtleBot3 that maps, localizes, and drives itself",
-          kicker: "Robotics coursework · Jan – May 2025",
+          title: "Mapping & Localization",
+          subtitle: "A TurtleBot3 that maps an arena, then finds itself in it",
+          kicker: "16-280 Intelligent Robot Systems · CMU · Spring 2025",
           atmo: "linear-gradient(140deg, #0f6e66 0%, #13a597 45%, #7fe0c9 100%)",
           accent: "#0f8c80", tint: "#e8f7f4", accentSoft: "#a8e3d9",
           heroInk: "#06231f",
-          card: { type: "img", src: "images/turtlebot-navigation-poster.jpg", alt: "Occupancy-grid mapping simulation", cls: "inset" },
+          card: { type: "img", src: "images/turtlebot-map.jpg", alt: "Occupancy-grid map of the arena, built by our TurtleBot3", cls: "inset" },
           chip: "Autonomy",
-          summary: "I programmed a ROS 2 TurtleBot3 to map an unknown indoor space, work out where it is, and navigate to goals while avoiding obstacles, using SLAM and the Nav2 stack.",
-          tags: ["ROS 2", "Nav2", "SLAM", "LiDAR · IMU · Odometry", "RViz"],
-          meta: [["My role", "Built and tuned the navigation stack"], ["Robot", "TurtleBot3 (LiDAR, IMU, wheel odometry)"], ["Timeline", "Spring 2025"], ["Stack", "ROS 2, Nav2, SLAM, RViz"]],
-          media: [{ type: "video", src: "videos/turtlebot-navigation.mp4", poster: "images/turtlebot-navigation-poster.jpg", label: "Occupancy-grid mapping simulation from robotics coursework" }],
-          problem: [
-            "A robot dropped into a room it has never seen has two problems at once: it doesn’t know what the room looks like, and it doesn’t know where it is in that room. To navigate, it has to solve both at the same time and then plan safe paths through the space.",
-            "My goal was reliable, smooth autonomous navigation indoors: build a map, stay localized, and reach goals without hitting things."
-          ],
+          summary: "My team implemented the algorithms behind robot autonomy (scan matching, occupancy-grid mapping and particle-filter localization) and ran them on a real TurtleBot3 in ROS 2.",
+          tags: ["ROS 2", "ICP", "Occupancy grids", "Particle filter", "LiDAR · IMU · Odometry", "RViz"],
+          meta: [["My role", "One of three teammates", "We filled in the core of each algorithm from course starter code, then ran it on the robot: one of us drove while another ran our code."], ["Course", "16-280 Intelligent Robot Systems", "Carnegie Mellon · Spring 2025"], ["Robot", "TurtleBot3", "LiDAR, IMU and wheel encoders"], ["Stack", "ROS 2 · Python · RViz", "NumPy, SciPy, Nav2 map server"]],
+          media: [],
+          hideMedia: true,
+          result: { kicker: "The result", line: "Our robot mapped the arena, then <em>found itself in it</em>.", img: "images/turtlebot-map.jpg", alt: "The occupancy-grid map our TurtleBot3 saved of the arena", sub: "The actual map our TurtleBot3 saved, at 1 cm per cell. The cut corner and the notch are irregularities we added to the arena on purpose. Without them, the robot couldn’t tell one end from the other." },
+          glossary: {
+            odom: ["Odometry", "Estimating motion by counting wheel turns. It drifts: every small slip adds error that never goes away on its own."],
+            icp: ["ICP (Iterative Closest Point)", "Repeatedly matches each point in a new scan to the nearest surface in the map, then shifts and rotates the scan until they line up. The point-to-plane version measures distance to the wall’s surface, which converges faster."],
+            logodds: ["Log-odds occupancy grid", "The map is a grid of cells, each storing how likely it is to be a wall. Log-odds lets every new reading simply add or subtract evidence."],
+            particle: ["Particle", "One guess of the robot’s position and heading. Hundreds of them together describe how sure the robot is about where it is."]
+          },
           lanes: [
-            { name: "Sense → map → plan → move", nodes: [
-              ["Sensors", "LiDAR scans, wheel odometry, and IMU readings"],
-              ["SLAM", "Builds an occupancy-grid map while estimating the robot’s pose"],
-              ["Costmaps", "Mark obstacles and pad them with an inflation buffer"],
-              ["Global planner", "Finds a route across the map to the goal"],
-              ["Controller", "Follows that route and outputs velocity commands"],
-              ["TurtleBot3 base", "Wheels turn. The loop runs again with new sensor data"]
+            { name: "Mapping: from scans to a map", videos: [
+              { tab: "With our ICP", src: "videos/icp-icp.mp4", poster: "images/icp-icp-poster.jpg", aspect: "1 / 1", label: "Recorded LiDAR scans aligned by our ICP", note: "Our TurtleBot’s recorded LiDAR scans, aligned by our point-to-plane ICP. Turquoise is the current scan." },
+              { tab: "Odometry only", src: "videos/icp-raw.mp4", poster: "images/icp-raw-poster.jpg", aspect: "1 / 1", label: "The same scans placed by wheel odometry alone", note: "The same scans placed by wheel odometry alone. Small errors add up, so the walls smear and double." }
+            ], nodes: [
+              ["[[odom|Odometry]] guesses the motion", "Wheel encoders estimate how far the robot moved, but they drift"],
+              ["[[icp|ICP scan matching]]", "Lines each new LiDAR scan up with the map so far, correcting the drift"],
+              ["[[logodds|Log-odds occupancy grid]]", "Each ray marks free cells and walls. The finished map is saved with the Nav2 map saver"]
+            ]},
+            { name: "Localization: where am I in that map?", videos: [
+              { tab: "Irregular arena", src: "videos/pf-landmarks.mp4", poster: "images/pf-landmarks-poster.jpg", aspect: "688 / 538", label: "Particle filter illustration in an arena with a cut corner and a notch", note: "An illustration I made of how the filter works, not class footage. With a cut corner and a notch, only one spot matches the scan, so the particles find the robot." },
+              { tab: "Symmetric arena", src: "videos/pf-symmetric.mp4", poster: "images/pf-symmetric-poster.jpg", aspect: "688 / 538", label: "Particle filter illustration in a plain rectangular arena", note: "The same illustration in a plain rectangle. The robot’s spot and its mirror image look identical, so the particles split, then lock onto the wrong one." }
+            ], nodes: [
+              ["Scatter guesses", "Hundreds of [[particle|particles]] spread across the map"],
+              ["Move them", "Shift every particle by the odometry, plus a little noise"],
+              ["Score them", "Compare what each particle would see with the real LiDAR scan"],
+              ["Resample", "Keep the likely guesses, drop the rest. They converge on the robot"]
             ]}
           ],
-          concepts: [
-            ["SLAM", "Simultaneous Localization and Mapping. The robot uses its LiDAR to build a map and to locate itself in that map at the same time. Each one improves the other."],
-            ["Multi-sensor fusion", "Wheel odometry drifts, especially if wheels slip, and the IMU measures rotation well. Combining odometry, IMU, and LiDAR gives a much more reliable pose estimate than any single sensor."],
-            ["Occupancy grids & costmaps", "The map is a grid of free, occupied, and unknown cells. Costmaps add an inflation layer around obstacles so the planner keeps the robot’s body a safe distance away, not just its center point."],
-            ["Planner vs. controller", "The global planner decides where to go across the whole map. The local controller decides how to move right now, reacting to obstacles it sees in real time. Tuning both is what makes motion smooth."]
-          ],
-          role: [
-            "Configured ROS 2 and Nav2 on the TurtleBot3 to autonomously map, localize, and navigate indoor environments.",
-            "Integrated SLAM, LiDAR scans, wheel odometry, and IMU data for multi-sensor fusion and reliable localization.",
-            "Tuned costmaps, planners, and controller parameters to improve path following, obstacle avoidance, and motion stability."
-          ],
           learned: [
-            "Tuning is a set of trade-offs. A large inflation radius keeps the robot safe but can make doorways look impassable. A small one lets it cut corners too close. I learned to change one parameter at a time and check the result in RViz.",
-            "RViz became my best debugging tool. Seeing the map, costmaps, planned path, and robot pose together shows whether a problem is in sensing, localization, or planning.",
-            "This project made me comfortable reasoning about a whole autonomy stack, not just one node."
+            "Symmetry fools a robot. Our arena was a rectangle, so to the LiDAR one end looked like the other. We added a cut corner and a notch so every spot looks unique."
           ]
         },
         {
@@ -1313,7 +1313,7 @@
         document.getElementById("case-crumb").textContent = `Project 0${i + 1} / 0${PROJECTS.length}`;
 
         const gl = p.glossary || {};
-        let sn = 2;
+        let sn = p.problem ? 2 : 1;
         const nx = () => String(++sn).padStart(2, "0");
         const flowmap = (f) => `
           <p class="sm-head reveal">${f.headline}</p>
@@ -1333,7 +1333,7 @@
         const vidFig = (v, i, rev) => `<figure class="lane-video${rev ? " reveal" : ""}" data-i="${i}"${i && !rev ? " hidden" : ""}${v.aspect ? ` style="--ar:${v.aspect}"` : ""}><div class="lv-clip"><video muted loop playsinline autoplay preload="metadata" poster="${v.poster || ""}" aria-label="${esc(v.label || "")}"><source src="${v.src}" type="video/mp4"></video>${(v.spots || []).map((sp, k) => `<button class="spot" type="button" data-n="${k + 1}" data-place="${sp.place}" style="left:${sp.x}%;top:${sp.y}%;width:${sp.w}%;height:${sp.h}%${sp.dot ? `;--dx:${sp.dot.split(",")[0]};--dy:${sp.dot.split(",")[1]}` : ""}"><span class="spot-tag"><b>${esc(sp.title)}</b>${esc(sp.text)}</span></button>`).join("")}</div>${v.note ? `<figcaption>${esc(v.note)}</figcaption>` : ""}</figure>`;
         const lanes = p.lanes.map((lane, li) => { const vids = lane.videos || (lane.video ? [lane.video] : []); return `
           <div class="case-block screen lane-screen">
-            ${li === 0 ? `<h3 class="reveal"><i>02</i>How it works${p.glossary ? `<span class="term-hint"> · underlined terms explain themselves</span>` : ""}</h3>` : ""}
+            ${li === 0 ? `<h3 class="reveal"><i>${p.problem ? "02" : "01"}</i>How it works${p.glossary ? `<span class="term-hint"> · underlined terms explain themselves</span>` : ""}</h3>` : ""}
             <h4 class="lane-title reveal">${esc(lane.name)}</h4>
             <div class="lane-grid ${vids.length || lane.diagram ? "" : "novideo"}">
               ${lane.diagram ? `<figure class="lane-video fb reveal"><div class="lv-clip">${FEEDBACK_SVG}</div><figcaption>${esc(lane.diagram.note)}</figcaption></figure>` : ""}
@@ -1353,13 +1353,13 @@
           </div>
           <div class="case-body shell">
             ${p.result ? `<div class="case-block screen result-screen"><div class="mono reveal">${esc(p.result.kicker)}</div><p class="result-line reveal">${p.result.line}</p><figure class="result-fig reveal"><img src="${p.result.img}" alt="${esc(p.result.alt)}" style="object-position:${p.result.pos || "50% 50%"}"></figure><p class="result-sub reveal">${esc(p.result.sub)}</p></div>` : ""}
-    ${statement("01", "The problem", p.problem, "screen short")}
+    ${p.problem ? statement("01", "The problem", p.problem, "screen short") : ""}
             <div class="case-block screen facts-screen"><dl class="facts">${p.meta.map(([k, v, more]) => `<div class="fact reveal"><dt>${esc(k)}</dt><dd>${esc(v)}${more ? `<small>${esc(more)}</small>` : ""}</dd></div>`).join("")}</dl></div>
             ${p.hideMedia ? "" : `<div class="case-block screen reveal">${renderMedia(p)}</div>`}
             ${lanes}
             ${p.concepts ? `<div class="case-block screen"><h3 class="reveal"><i>${nx()}</i>Key concepts</h3><ul class="concept-list">${p.concepts.map(([h, t], k) => `<li class="reveal" style="--d:${k * 110}ms"><b>${esc(h)}</b><span>${t}</span></li>`).join("")}</ul></div>` : ""}
             ${p.results ? `<div class="case-block screen reveal"><h3>Results</h3><div class="firsts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0">${p.results.map(([n, t]) => `<div class="first"><b style="color:var(--accent)">${esc(n)}</b><span>${esc(t)}</span></div>`).join("")}</div></div>` : ""}
-            <div class="case-block screen reveal"><h3><i>${nx()}</i>What I did</h3>${p.flow ? flowmap(p.flow) : `<ol class="did">${p.role.map((t, k) => `<li class="reveal" style="--d:${k * 120}ms">${Array.isArray(t) ? `<div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>` : esc(t)}</li>`).join("")}</ol>`}</div>
+            ${p.flow || p.role ? `<div class="case-block screen reveal"><h3><i>${nx()}</i>What I did</h3>${p.flow ? flowmap(p.flow) : `<ol class="did">${p.role.map((t, k) => `<li class="reveal" style="--d:${k * 120}ms">${Array.isArray(t) ? `<div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>` : esc(t)}</li>`).join("")}</ol>`}</div>` : ""}
             ${p.demo ? `<div class="case-block screen demo-screen"><h3 class="reveal"><i>${nx()}</i>The full system</h3><p class="sm-head reveal">${p.demo.title}</p><figure class="demo-fig reveal"><video muted loop playsinline autoplay preload="metadata" poster="${p.demo.poster}" aria-label="${esc(p.demo.caption)}"><source src="${p.demo.src}" type="video/mp4"></video><figcaption>${esc(p.demo.caption)}</figcaption></figure></div>` : ""}
             ${p.status ? `<div class="case-block screen status-screen"><h3 class="reveal"><i>${nx()}</i>What we proved</h3><p class="sm-head reveal">${p.status.lead}</p><ul class="status">${p.status.rows.map(([part, verdict, detail, tone]) => `<li class="reveal"><b>${esc(part)}</b><span class="verdict ${tone}">${esc(verdict)}</span><p>${esc(detail)}</p></li>`).join("")}</ul><p class="lessons-close reveal">${esc(p.status.next)}</p></div>` : ""}
             <div class="case-block screen${p.lessons ? " lessons-screen" : " reveal"}"><h3${p.lessons ? ` class="reveal"` : ""}><i>${nx()}</i>What I learned</h3>${p.lessons ? `<p class="sm-head reveal">${p.lessonsLead}</p><ol class="lessons">${p.lessons.map(([t, prob, fix], k) => `<li class="reveal"><span class="n">${String(k + 1).padStart(2, "0")}</span><b>${esc(t)}</b><div><p><i>Problem</i>${esc(prob)}</p><p><i>Fix</i>${esc(fix)}</p></div></li>`).join("")}</ol><p class="lessons-close reveal">${esc(p.lessonsClose)}</p>` : leadAndRest(p.learned)}<div class="${p.lessons ? "reveal" : "case-rest"}">${(p.links || (p.link ? [p.link] : [])).length ? `<p style="display:flex;gap:10px;flex-wrap:wrap">${(p.links || [p.link]).map((l) => `<a class="pill solid" style="color:#0b0b0b;background:var(--link);border-color:var(--link)" href="${l.href}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}</p>` : ""}</div></div>
