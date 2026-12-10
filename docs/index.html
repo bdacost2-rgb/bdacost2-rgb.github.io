@@ -162,6 +162,9 @@
       .section-num { font-size: 19px; color: var(--ink); }
       .section-title { margin: 0; font-size: clamp(34px, 3.6vw, 54px); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; }
       .section-lede { max-width: 600px; margin: 18px 0 0; font-size: 17px; line-height: 1.65; color: var(--ink-soft); }
+      .section-head.center { display: block; text-align: center; margin-bottom: clamp(56px, 7vw, 110px); }
+      .section-head.center .section-title { font-size: clamp(46px, 6.6vw, 108px); line-height: 1.02; letter-spacing: -0.03em; }
+      .section-head.center .section-lede { margin: 22px auto 0; }
 
       /* ---------- About ---------- */
       .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
@@ -728,12 +731,9 @@
       <!-- ================= WORK ================= -->
       <section class="section work" id="work" aria-labelledby="work-title">
         <div class="shell">
-          <div class="section-head reveal">
-            <div class="section-num">Work</div>
-            <div>
-              <h2 class="section-title" id="work-title">Explore <em>my work.</em></h2>
-              <p class="section-lede">Open any project to see how it was designed, how it works, and what it achieved.</p>
-            </div>
+          <div class="section-head center reveal">
+            <h2 class="section-title" id="work-title">Welcome to <em>my work.</em></h2>
+            <p class="section-lede">Open any project to see how it works and what I learned building it.</p>
           </div>
           <div class="work-grid" id="work-grid"></div>
         </div>
@@ -1152,56 +1152,60 @@
           atmo: "linear-gradient(140deg, #10101c 0%, #2a1f55 45%, #ea4c89 100%)",
           accent: "#d23f7d", tint: "#fdeef5", accentSoft: "#f6bfd6",
           heroInk: "#ffffff",
-          card: { type: "svg", svg: "orbit" },
+          card: { type: "img", src: "images/aa-world.jpg", alt: "Another Angle's Your World view: a planet of liked works beside a gallery room", cls: "fill", pos: "45% 50%" },
           chip: "AI · Human–AI interaction",
-          summary: "A web platform that learns a photographer’s or writer’s taste from about 1,920 public-domain works, explains that taste back to them, and then deliberately steers them into unfamiliar territory, the way a robot balances what it knows against what it hasn’t explored yet.",
+          summary: "A web platform that learns an artist’s taste from about 1,920 public-domain works, explains that taste back to them, then deliberately steers them somewhere new.",
           tags: ["CLIP embeddings", "Bayesian preference learning", "Thompson sampling", "k-means", "t-SNE", "JavaScript"],
-          meta: [["My role", "Lead developer: taste model, exploration, data pipeline, interface, and user study"], ["Team", "Me + Catalina Hanrath, who designed the Writing Coach"], ["Data", "~1,920 public-domain works: Library of Congress, Art Institute of Chicago, The Met, Project Gutenberg"], ["Stack", "JavaScript, CLIP (ViT-B/32), MiniLM, in-browser ML, GitHub Pages"]],
+          meta: [["My role", "Lead developer", "Built the taste model, exploration, data pipeline and interface, integrated the Writing Coach, and ran the user study."], ["Team", "Me and one teammate", "My teammate built the Writing Coach’s logic in Colab. I integrated it into the site."], ["Data", "~1,920 public-domain works", "Library of Congress, Art Institute of Chicago, The Met, Project Gutenberg"], ["Stack", "JavaScript · CLIP", "MiniLM, in-browser ML, GitHub Pages"]],
           media: [],
+          hideMedia: true,
+          result: { kicker: "The result", line: "8 of 8 testers found work <em>they’d never have found</em> alone.", img: "images/aa-world.jpg", alt: "Another Angle's Your World view: a planet of liked works beside a gallery room", pos: "45% 50%", sub: "In our 8-person user study, every participant said the feed adapted to their taste and that Beyond showed them works they wouldn’t have discovered on their own. 7 of 8 got ideas for their own creative work." },
           problem: [
-            "Creative block hits photographers and writers alike. Artists often get unstuck by looking at other people’s work, but social feeds mostly show you more of what you already like, and they rarely tell you anything about where a piece came from.",
-            "We wanted a system that helps artists understand their own taste, then pushes them past it, across mediums and across history. Instead of generating art, the AI organizes and connects work that humans already made, so the artist stays the author."
+            "Feeds show artists more of what they already like.",
+            "We wanted a tool that explains your taste back to you, then pushes you past it, using art people already made instead of generating new art."
           ],
+          glossary: {
+            clip: ["CLIP", "A model that maps images and text into the same space, so a poem and a photograph can be compared directly."],
+            bayes: ["Bayesian model", "Instead of one fixed guess about what you like, it keeps a belief with uncertainty that updates with every reaction."],
+            thompson: ["Thompson sampling", "Samples from the model’s uncertainty, so it sometimes recommends something risky that teaches it more. A robot exploring a building faces the same trade-off."],
+            kmeans: ["Spherical k-means", "Groups works whose CLIP vectors point in similar directions. Silhouette scores choose how many groups."]
+          },
           lanes: [
-            { name: "Learning your taste", nodes: [
-              ["Archive", "~1,920 photos, paintings and literary passages with their historical metadata"],
-              ["CLIP embeddings", "Every work becomes a 512-dimensional vector, centered by medium so images and text can be compared"],
-              ["Bayesian logistic regression", "Likes, rejections and skipped works (weighted 0.3) train a preference model"],
-              ["Uncertainty + Thompson sampling", "A Laplace approximation estimates uncertainty, and sampling balances familiar picks with new ones"],
-              ["Feed + 12 design dials", "Recommendations, plus your taste explained in words the user can adjust"]
+            { name: "Inspiration: learning your taste", videos: [
+              { img: "images/aa-feed.jpg", aspect: "1800 / 976", label: "The Inspiration feed with the user's taste described in words", note: "The Inspiration feed.", spots: [
+                { x: 1, y: 8, w: 31, h: 8, place: "below", title: "Your taste, in words", text: "Twelve design dials, built from opposing CLIP text prompts, turn the model into words you can read." },
+                { x: 26, y: 48, w: 24, h: 7, place: "above", title: "Because you liked…", text: "Every recommendation says which of your likes it came from." },
+                { x: 26, y: 55, w: 24, h: 7, place: "above", title: "Like, write, more, reject", text: "Every reaction updates the taste model. Skipped works count too, at a lower weight." },
+                { x: 93, y: 9, w: 7, h: 6, place: "below", title: "Steer", text: "Adjust the design dials yourself to push the feed somewhere else." } ] }
+            ], nodes: [
+              ["Every work becomes a [[clip|CLIP]] vector", "Photos, paintings and passages, comparable across mediums"],
+              ["Reactions train a [[bayes|Bayesian]] taste model", "Likes, rejections and skips update a belief about what you’re drawn to"],
+              ["[[thompson|Thompson sampling]] picks the feed", "Mostly what you’ll like, sometimes a risk that teaches the model more"]
             ]},
-            { name: "Exploring beyond it", nodes: [
-              ["Your World", "Spherical k-means groups liked works into planets, with silhouette scores choosing how many"],
+            { name: "Uncharted: exploring past it", videos: [
+              { tab: "Your World", img: "images/aa-world.jpg", aspect: "1800 / 980", label: "Your World: a planet of liked works and a gallery room", note: "Your World: what you already like, arranged as rooms you walk through.", spots: [
+                { x: 0, y: 52, w: 42, h: 48, place: "above", title: "Your planet", text: "Works you liked, grouped into planets with spherical k-means." },
+                { x: 33, y: 30, w: 38, h: 42, place: "below", title: "Gallery room", text: "Walk through each group like a museum room." },
+                { x: 82, y: 11, w: 17, h: 9, place: "below", title: "Why this room?", text: "Each room is named and explains what ties its works together." } ] },
+              { tab: "Beyond", img: "images/aa-beyond.jpg", aspect: "1800 / 973", label: "Beyond: works just past the user's taste", note: "Beyond: unseen works at gradually lower similarity, just past your taste.", spots: [
+                { x: 2, y: 88, w: 28, h: 8, place: "above", title: "Just past your taste", text: "Each room steps a little further from what you’ve liked so far." } ] }
+            ], nodes: [
+              ["Your World", "Liked works grouped into planets and rooms with [[kmeans|spherical k-means]]"],
               ["Beyond", "Unseen works at gradually lower similarity become galaxies outside your taste"],
-              ["Exploration map", "t-SNE lays out the archive, and an RBF model estimates preference and uncertainty across it"],
-              ["Choose a direction", "Users pick one of three directions, recorded in a branching journey tree"]
+              ["Map", "A t-SNE map of the whole archive, showing where the model is unsure"]
             ]},
-            { name: "From inspiration to creation", nodes: [
-              ["Your writing", "Describe a goal or paste your own text"],
-              ["Writing Coach", "MiniLM + keywords (70/30) diagnose the block, with a rule-based state machine guiding the conversation"],
+            { name: "Writing Coach: from words to images", videos: [
+              { img: "images/aa-coach.jpg", aspect: "1800 / 985", label: "The Writing Coach matching a user's words to archive photos", note: "The Writing Coach. My teammate built its conversation logic, and I integrated it into the site.", spots: [
+                { x: 65, y: 17, w: 9, h: 6, place: "below", title: "Your words", text: "Anything you’re writing, even a few words." },
+                { x: 26, y: 38, w: 38, h: 33, place: "above", title: "Matching photos", text: "CLIP finds the 3 archive photos closest to what you wrote." } ] }
+            ], nodes: [
+              ["Describe your block", "A rule-based coach diagnoses what’s stuck"],
               ["Adaptive exercises", "Thompson sampling learns which exercises actually help"],
-              ["Text → images", "CLIP retrieves the 3 archival photos closest to what you wrote"]
+              ["Text to images", "CLIP finds the 3 archive photos closest to your words"]
             ]}
           ],
-          concepts: [
-            ["Shared image–text space (CLIP)", "CLIP maps images and text into the same vector space, so a poem and a photograph can be compared directly with cosine similarity. That is how the platform pairs paintings with passages and finds photos for your writing."],
-            ["Exploration vs. exploitation", "This is the robotics link. A robot exploring a building has to choose between areas it knows and areas it is uncertain about. Thompson sampling does the same with taste: it samples from the model’s uncertainty, so it sometimes recommends something risky that teaches it more."],
-            ["Bayesian preference learning", "Instead of one fixed guess about what you like, the model keeps a belief with uncertainty that updates with every interaction. Taste is treated as something that evolves, not a fixed label."],
-            ["Making a model interpretable", "Twelve “design dials” are built from opposing CLIP text prompts, like quiet vs. loud. Scoring your liked works along them turns a 512-number vector into words a person can recognize and steer."]
-          ],
-          results: [["8 / 8", "said the feed adapted to their preferences"], ["8 / 8", "discovered works through Beyond they wouldn’t have found alone"], ["8 / 8", "learned something about the history of the works"], ["7 / 8", "got ideas for their own creative projects"]],
-          role: [
-            "Built the platform end to end, apart from the Writing Coach design, which my teammate Catalina Hanrath led.",
-            "Built the data pipeline: collected ~1,920 works from four public archives, encoded them with CLIP, centered the embeddings by medium, and filtered content.",
-            "Built the adaptive taste model (Bayesian logistic regression, Laplace uncertainty, Thompson sampling with a diversity penalty) and the 12 interpretable design dials.",
-            "Built the exploration experience: Your World (spherical k-means + silhouette scoring), Beyond, the t-SNE exploration map with its RBF preference model, and the journey tree.",
-            "Shipped it as a static GitHub Pages site with all user-facing ML in the browser, so people’s photos and writing never leave their device. I developed it iteratively with Claude Code, driving the design and judging each implementation.",
-            "Designed and ran the 8-person user study and co-authored the final report."
-          ],
           learned: [
-            "AI can support creativity without generating anything. One participant said, “It helps to see your own style and interests mirrored back to you.” Another, who didn’t consider themselves a creator, got interested in writing.",
-            "The design evolved a lot, from an interactive map to a virtual gallery to a whole universe. Testing prototypes with real users taught me more than planning on paper.",
-            "Being honest about limits matters: 8 participants is a small convenience sample, and the Writing Coach needs more flexibility. Next steps would be user accounts, mobile support, a larger archive, and comparing the rule-based coach against an LLM."
+            "AI can inspire without generating anything. The class kept circling one question: does AI-generated art inspire artists, or replace them? I took a different angle: use AI to build an immersive experience around art people already made, and connect you to it."
           ],
           links: [{ href: "https://bdacost2-rgb.github.io/another-angle/", label: "Try it live ↗" }, { href: "https://github.com/bdacost2-rgb/another-angle/", label: "Source code ↗" }]
         }
